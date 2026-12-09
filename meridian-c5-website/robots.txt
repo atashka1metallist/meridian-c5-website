@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://meridianc5.com/sitemap.xml
