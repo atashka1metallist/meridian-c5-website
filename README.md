@@ -29,3 +29,11 @@ The Central Asia map on the Services page was drawn by `tools/make_map.py` from 
 ```
 python -I -X utf8 tools/make_map.py <path to geojson> meridian-c5-website/services.html
 ```
+
+## Shareable preview (GitHub Pages)
+
+Settings → Pages → Source "Deploy from a branch" → branch `main-two1fx`, folder `/ (root)`. The root `index.html` forwards to the site folder. Pages is public to anyone with the link, and on a private repository it needs a paid GitHub plan.
+
+## Claude Code skills
+
+`.claude/settings.json` installs the ponytail plugin for anyone who opens this repository in Claude Code.
