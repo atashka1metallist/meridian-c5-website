@@ -1,0 +1,11 @@
+# Commodity coverage shown on the home and Opportunities pages: symbol, then name. One per line.
+# List only commodities where Meridian C5 has relevant expertise or credible market access.
+Cu Copper
+Au Gold
+W Tungsten
+Mo Molybdenum
+Ni Nickel
+Li Lithium
+Zn Zinc
+Ti Titanium
++ Other strategic minerals

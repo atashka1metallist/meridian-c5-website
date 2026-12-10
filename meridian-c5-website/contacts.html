@@ -3,17 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contacts | Meridian C5</title>
-<meta name="description" content="Contact Meridian C5 about a mandate or a mining project in Kazakhstan and Central Asia.">
+<title>Contact | Meridian C5</title>
+<meta name="description" content="Contact Meridian C5 about investment and project opportunities, market entry, asset owner inquiries, commissioned research, partnerships or media requests.">
 <link rel="canonical" href="https://meridianc5.com/contacts.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meridian C5">
-<meta property="og:title" content="Contacts | Meridian C5">
-<meta property="og:description" content="Contact Meridian C5 about a mandate or a mining project in Kazakhstan and Central Asia.">
+<meta property="og:title" content="Contact | Meridian C5">
+<meta property="og:description" content="Contact Meridian C5 about investment and project opportunities, market entry, asset owner inquiries, commissioned research, partnerships or media requests.">
 <meta property="og:url" content="https://meridianc5.com/contacts.html">
 <meta property="og:image" content="https://meridianc5.com/assets/share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -21,22 +19,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
+
 </head>
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap">
 <a class="logo" href="index.html" aria-label="Meridian C5, home"><span class="logo-word" aria-hidden="true">mer<span class="logo-span"><span class="logo-i">ı</span>d<span class="logo-i asset">ı</span><span class="logo-arch"></span></span>an</span><span class="logo-c5" aria-hidden="true"><i></i><b>C5</b><i></i></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="about.html">About us</a><a href="services.html">Services</a><a class="btn" href="contacts.html" aria-current="page">Contact us</a></nav>
+<nav class="nav" id="nav" aria-label="Main"><a class="nav-home" href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a href="opportunities.html">Opportunities</a><a href="insights.html">Insights</a><a href="news.html">News &amp; Engagements</a><a class="btn" href="contacts.html" aria-current="page">Get in Touch</a></nav>
 </div>
 </header>
 <main id="main">
 <section class="dark page-hero">
 <div class="wrap">
-<p class="label">Contacts</p>
-<h1>Write to us about a mandate or a project</h1>
-<p class="lead">Tell us in a few lines who you are and what you are looking for. Everything you send is treated as confidential.</p>
+<p class="label">Contact</p>
+<h1>Start a conversation</h1>
+<p class="lead">Tell us who you are and what you would like to discuss. Everything you send goes privately to the Meridian C5 team and is treated as confidential.</p>
 </div>
 </section>
 
@@ -45,43 +45,62 @@
 <dl>
 <div><dt class="label">Email</dt><dd><a href="mailto:info@meridianc5.com">info@meridianc5.com</a></dd></div>
 <div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/company/meridianc5" rel="noopener">linkedin.com/company/meridianc5</a></dd></div>
-<div><dt class="label">Locations</dt><dd>Astana &middot; Almaty &middot; Tashkent &middot; Bishkek &middot; Washington, D.C.</dd></div>
+<div><dt class="label">Media and speaking</dt><dd class="small">Choose "Media and speaking inquiries" in the form, or write to the email above.</dd></div>
 </dl>
-<form id="contact-form" data-to="info@meridianc5.com" novalidate>
-<h2>Send an enquiry</h2>
+<form class="inquiry" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="contact">
+<p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<h2>Send an inquiry</h2>
+<div class="field"><label for="c-type">Reason for contacting us</label><select id="c-type" name="inquiry_type">
+<option value="opportunities">Investment and project opportunities</option>
+<option value="entry">Market entry and project development</option>
+<option value="owner">Regional asset owner inquiries</option>
+<option value="research">Commissioned research</option>
+<option value="partnership">Strategic partnerships</option>
+<option value="media">Media and speaking inquiries</option>
+<option value="general" selected>General inquiries</option>
+</select></div>
 <div class="row-2">
-<div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required><span class="err" id="name-err" data-msg="Please enter your name." aria-live="polite"></span></div>
-<div class="field"><label for="org">Organisation</label><input id="org" name="org" type="text" autocomplete="organization"></div>
+<div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" type="text" autocomplete="name" required><span class="err" id="c-name-err" data-msg="Please enter your name." aria-live="polite"></span></div>
+<div class="field"><label for="c-org">Company or organization</label><input id="c-org" name="organization" type="text" autocomplete="organization" required><span class="err" id="c-org-err" data-msg="Please enter your company or organization." aria-live="polite"></span></div>
 </div>
 <div class="row-2">
-<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="email-err" data-msg="Please enter a valid email address." aria-live="polite"></span></div>
-<div class="field"><label for="kind">I am</label><select id="kind" name="kind"><option>An investor</option><option>An industrial partner</option><option>An asset owner</option><option>Other</option></select></div>
+<div class="field"><label for="c-position">Position</label><input id="c-position" name="position" type="text" autocomplete="organization-title"></div>
+<div class="field"><label for="c-country">Country</label><input id="c-country" name="country" type="text" autocomplete="country-name"></div>
 </div>
-<div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea><span class="err" id="message-err" data-msg="Please write a short message." aria-live="polite"></span></div>
-<div><button class="btn" type="submit">Send enquiry</button></div>
-<p class="form-note" id="form-status" role="status">This form opens your email app with the message ready to send to info@meridianc5.com.</p>
+<div class="field"><label for="c-email">Email address</label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="err" id="c-email-err" data-msg="Please enter a valid email address." aria-live="polite"></span></div>
+<div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" required></textarea><span class="err" id="c-message-err" data-msg="Please write a short message." aria-live="polite"></span></div>
+<p class="form-note owner-note" hidden>Please describe your project only in general terms here. We will ask for details, under confidentiality, if there is a fit. Nothing you send is published.</p>
+<div><button class="btn" type="submit">Send inquiry</button></div>
+<p class="form-note">We use these details only to respond to your inquiry. See our <a href="privacy.html">privacy notice</a>.</p>
+<p class="form-status" role="status"></p>
 </form>
 </div>
 </section>
 </main>
+
 <footer class="site-footer">
 <div class="wrap">
 <div class="top">
 <div class="brand">
 <a class="logo on-dark" href="index.html" aria-label="Meridian C5, home"><span class="logo-word" aria-hidden="true">mer<span class="logo-span"><span class="logo-i">ı</span>d<span class="logo-i asset">ı</span><span class="logo-arch"></span></span>an</span><span class="logo-c5" aria-hidden="true"><i></i><b>C5</b><i></i></span></a>
-<p>An independent market intelligence firm for Central Asia's critical minerals, mining and strategic industrial sectors.</p>
+<p>An independent market entry and project development firm for Central Asia's critical minerals, mining and strategic industrial sectors.</p>
 </div>
 <div>
-<span class="label">Site</span>
-<ul><li><a href="about.html">About us</a></li><li><a href="services.html#kazakhstan">About Kazakhstan</a></li><li><a href="services.html">Services</a></li><li><a href="contacts.html">Contacts</a></li></ul>
+<span class="label">Firm</span>
+<ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Our Services</a></li><li><a href="opportunities.html">Opportunities</a></li></ul>
+</div>
+<div>
+<span class="label">Knowledge</span>
+<ul><li><a href="insights.html">Insights</a></li><li><a href="news.html">News &amp; Engagements</a></li><li><a href="contacts.html">Contact</a></li></ul>
 </div>
 <div>
 <span class="label">Contact</span>
-<ul><li><a href="mailto:info@meridianc5.com">info@meridianc5.com</a></li><li><a href="https://www.linkedin.com/company/meridianc5" rel="noopener">LinkedIn</a></li><li><a href="contacts.html">Astana, Washington, D.C., Tashkent, Almaty, Bishkek</a></li></ul>
+<ul><li><a href="mailto:info@meridianc5.com">info@meridianc5.com</a></li><li><a href="https://www.linkedin.com/company/meridianc5" rel="noopener">LinkedIn</a></li></ul>
 </div>
 </div>
 <div class="legal">
-<p>&copy; 2026 Meridian C5. Nothing on this site is an offer of securities or investment advice.</p>
+<p>&copy; 2026 Meridian C5. Meridian C5 provides market intelligence, market entry and project development support. It is not an investment fund, investment advisor, broker or financial intermediary, and nothing on this site is an offer of securities or investment advice. <a href="privacy.html">Privacy and legal notice</a></p>
 </div>
 </div>
 </footer>

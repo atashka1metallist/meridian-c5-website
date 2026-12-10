@@ -1,0 +1,23 @@
+# Rebuilds the site when content or page sources change, and commits the result,
+# so an article added in GitHub's web editor appears on the preview without anyone running Python.
+name: Build site
+on:
+  push:
+    paths: ['content/**', 'site-src/**', 'tools/build_site.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt && python -X utf8 tools/build_site.py
+      - name: Commit the built pages
+        run: |
+          git add meridian-c5-website
+          git diff --cached --quiet && exit 0
+          git -c user.name="site-builder" -c user.email="actions@users.noreply.github.com" commit -m "Rebuild site from content"
+          git push

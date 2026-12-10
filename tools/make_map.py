@@ -1,5 +1,5 @@
 # Draws the five Central Asian republics from Natural Earth 50m data as an inline SVG.
-# Usage: python make_map.py <ne50.geojson> <kazakhstan.html>
+# Usage: python make_map.py <ne50.geojson> site-src/pages/about.html  (replaces the <svg class="map"> there)
 import json, math, sys
 
 GEO, PAGE = sys.argv[1], sys.argv[2]
@@ -58,13 +58,11 @@ for code in ["KAZ", "UZB", "TKM", "KGZ", "TJK"]:
 
 LABELS = [("KAZAKHSTAN", 66.5, 48.6), ("UZBEKISTAN", 61.6, 42.5), ("TURKMENISTAN", 59.2, 39.4),
           ("KYRGYZSTAN", 74.9, 41.35), ("TAJIKISTAN", 71.2, 38.6)]
-CITIES = [("Astana", 71.43, 51.17, 12, 4, "start"), ("Almaty", 76.89, 43.24, 12, -6, "start"),
-          ("Tashkent", 69.24, 41.31, -11, 15, "end"), ("Bishkek", 74.59, 42.87, -12, -8, "end")]
+CITIES = []  # no city markers: the map shows coverage, not offices or asset locations
 
-out = ['<svg class="map" viewBox="0 0 %d %d" role="img" aria-label="Map of the five Central Asian republics with Astana, Almaty, Tashkent and Bishkek marked">' % (W, H)]
-for code in ["UZB", "TKM", "KGZ", "TJK"]:
-    out.append('<path d="%s" fill="none" stroke="#5A6778" stroke-width="1.2" stroke-linejoin="round"/>' % paths[code])
-out.append('<path d="%s" fill="#1C2B42" stroke="#EDE6DA" stroke-width="1.4" stroke-linejoin="round"/>' % paths["KAZ"])
+out = ['<svg class="map" viewBox="0 0 %d %d" role="img" aria-label="Map of the five Central Asian republics: Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan and Uzbekistan">' % (W, H)]
+for code in ["UZB", "TKM", "KGZ", "TJK", "KAZ"]:  # all five shown equally
+    out.append('<path d="%s" fill="#1C2B42" stroke="#EDE6DA" stroke-width="1.4" stroke-linejoin="round"/>' % paths[code])
 for name, lon, lat in LABELS:
     x, y = xy(lon, lat)
     out.append('<text class="map-country" x="%.0f" y="%.0f" text-anchor="middle">%s</text>' % (x, y, name))

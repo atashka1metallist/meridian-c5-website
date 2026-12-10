@@ -1,0 +1,52 @@
+---
+title: Contact | Meridian C5
+description: Contact Meridian C5 about investment and project opportunities, market entry, asset owner inquiries, commissioned research, partnerships or media requests.
+nav: contacts
+---
+<main id="main">
+<section class="dark page-hero">
+<div class="wrap">
+<p class="label">Contact</p>
+<h1>Start a conversation</h1>
+<p class="lead">Tell us who you are and what you would like to discuss. Everything you send goes privately to the Meridian C5 team and is treated as confidential.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap contact">
+<dl>
+<div><dt class="label">Email</dt><dd><a href="mailto:info@meridianc5.com">info@meridianc5.com</a></dd></div>
+<div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/company/meridianc5" rel="noopener">linkedin.com/company/meridianc5</a></dd></div>
+<div><dt class="label">Media and speaking</dt><dd class="small">Choose "Media and speaking inquiries" in the form, or write to the email above.</dd></div>
+</dl>
+<form class="inquiry" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="contact">
+<p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<h2>Send an inquiry</h2>
+<div class="field"><label for="c-type">Reason for contacting us</label><select id="c-type" name="inquiry_type">
+<option value="opportunities">Investment and project opportunities</option>
+<option value="entry">Market entry and project development</option>
+<option value="owner">Regional asset owner inquiries</option>
+<option value="research">Commissioned research</option>
+<option value="partnership">Strategic partnerships</option>
+<option value="media">Media and speaking inquiries</option>
+<option value="general" selected>General inquiries</option>
+</select></div>
+<div class="row-2">
+<div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" type="text" autocomplete="name" required><span class="err" id="c-name-err" data-msg="Please enter your name." aria-live="polite"></span></div>
+<div class="field"><label for="c-org">Company or organization</label><input id="c-org" name="organization" type="text" autocomplete="organization" required><span class="err" id="c-org-err" data-msg="Please enter your company or organization." aria-live="polite"></span></div>
+</div>
+<div class="row-2">
+<div class="field"><label for="c-position">Position</label><input id="c-position" name="position" type="text" autocomplete="organization-title"></div>
+<div class="field"><label for="c-country">Country</label><input id="c-country" name="country" type="text" autocomplete="country-name"></div>
+</div>
+<div class="field"><label for="c-email">Email address</label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="err" id="c-email-err" data-msg="Please enter a valid email address." aria-live="polite"></span></div>
+<div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" required></textarea><span class="err" id="c-message-err" data-msg="Please write a short message." aria-live="polite"></span></div>
+<p class="form-note owner-note" hidden>Please describe your project only in general terms here. We will ask for details, under confidentiality, if there is a fit. Nothing you send is published.</p>
+<div><button class="btn" type="submit">Send inquiry</button></div>
+<p class="form-note">We use these details only to respond to your inquiry. See our <a href="privacy.html">privacy notice</a>.</p>
+<p class="form-status" role="status"></p>
+</form>
+</div>
+</section>
+</main>
