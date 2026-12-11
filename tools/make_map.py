@@ -1,5 +1,5 @@
 # Draws the five Central Asian republics from Natural Earth 50m data as an inline SVG.
-# Usage: python make_map.py <ne50.geojson> site-src/pages/about.html  (replaces the <svg class="map"> there)
+# Usage: python make_map.py <ne50.geojson> site-src/pages/index.html  (replaces the <svg class="map"> there)
 import json, math, sys
 
 GEO, PAGE = sys.argv[1], sys.argv[2]

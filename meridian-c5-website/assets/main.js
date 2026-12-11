@@ -1,15 +1,5 @@
-// Meridian C5: intro, menu, inquiry forms and insight filters. No dependencies.
+// Meridian C5: menu, contact form and category filter. No dependencies.
 (function () {
-  // Opening animation: end it after it has played, or at once on a click or key press.
-  var root = document.documentElement;
-  var intro = document.getElementById('intro');
-  if (intro && root.classList.contains('intro-on')) {
-    var endIntro = function () { root.classList.remove('intro-on'); };
-    setTimeout(endIntro, 2450);
-    intro.addEventListener('click', endIntro);
-    document.addEventListener('keydown', endIntro, { once: true });
-  }
-
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');
   if (toggle && nav) {
@@ -23,10 +13,13 @@
     });
   }
 
-  // Inquiry forms post to the host's form service (Netlify Forms, which also filters spam;
-  // bot-field is a honeypot). The GitHub Pages preview has no form service, so nothing is sent there.
-  document.querySelectorAll('form.inquiry').forEach(function (form) {
+  // Contact form: posts to FormSubmit (data-endpoint), which emails info@meridianc5.com.
+  // Success is shown only when FormSubmit answers success; until the address is activated it answers failure.
+  var form = document.querySelector('form.inquiry');
+  if (form) {
     var status = form.querySelector('.form-status');
+    var btn = form.querySelector('button[type=submit]');
+    var say = function (cls, text) { status.className = 'form-status ' + cls; status.textContent = text; };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var first = null;
@@ -39,65 +32,38 @@
         if (bad && !first) first = el;
       });
       if (first) { first.focus(); return; }
-      status.className = 'form-status';
-      if (/github\.io$/.test(location.hostname)) {
-        status.textContent = 'Preview only: forms are switched on when the site goes live. Nothing was sent.';
-        return;
-      }
-      var btn = form.querySelector('button[type=submit]');
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = typeof v === 'string' ? v.trim() : v; });
       btn.disabled = true;
-      status.textContent = 'Sending...';
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString() })
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
+      say('', 'Sending...');
+      fetch(form.getAttribute('data-endpoint'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (res) {
+          if (String(res.success) !== 'true') throw new Error(res.message || 'not accepted');
           form.reset();
-          status.className = 'form-status ok';
-          status.textContent = 'Thank you. Your message has reached the Meridian C5 team, and we will reply by email.';
+          say('ok', 'Thank you. Your inquiry has been sent to the Meridian C5 team, and we will reply by email.');
         })
         .catch(function () {
-          status.className = 'form-status bad';
-          status.textContent = 'Sorry, the message could not be sent. Please try again, or write to info@meridianc5.com.';
+          say('bad', 'Sorry, your inquiry could not be sent. Please try again later, or write to info@meridianc5.com.');
         })
         .then(function () { btn.disabled = false; });
     });
-  });
-
-  // contacts.html?type=owner etc. preselects the reason for contacting us
-  var type = document.getElementById('c-type');
-  if (type) {
-    var want = new URLSearchParams(location.search).get('type');
-    if (want && type.querySelector('option[value="' + want + '"]')) type.value = want;
-    var note = document.querySelector('.owner-note');
-    var sync = function () { note.hidden = type.value !== 'owner'; };
-    type.addEventListener('change', sync);
-    sync();
   }
 
-  // Insights filters: content type, topic and free-text search; insights.html?cat=... preselects a type
+  // Insights & Updates: simple category filter
   var filters = document.getElementById('filters');
   if (filters) {
-    var posts = document.querySelectorAll('.posts .post');
-    var cat = new URLSearchParams(location.search).get('cat') || '';
-    var tag = document.getElementById('f-tag');
-    var q = document.getElementById('f-q');
-    var chips = filters.querySelectorAll('.chips button');
-    var apply = function () {
-      var shown = 0;
-      var words = q.value.trim().toLowerCase();
-      chips.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat ? 'true' : 'false'); });
-      posts.forEach(function (p) {
-        var ok = (!cat || p.getAttribute('data-cat') === cat) &&
-          (!tag.value || p.getAttribute('data-tags').split('|').indexOf(tag.value) >= 0) &&
-          (!words || p.getAttribute('data-search').indexOf(words) >= 0);
-        p.hidden = !ok;
-        if (ok) shown++;
-      });
-      document.getElementById('f-none').hidden = shown > 0;
-    };
-    chips.forEach(function (b) { b.addEventListener('click', function () { cat = b.getAttribute('data-cat'); apply(); }); });
-    tag.addEventListener('change', apply);
-    q.addEventListener('input', apply);
-    apply();
+    var entries = document.querySelectorAll('.entries .entry');
+    filters.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var cat = b.getAttribute('data-cat');
+      filters.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      entries.forEach(function (el) { el.hidden = !!cat && el.getAttribute('data-cat') !== cat; });
+    });
   }
 })();

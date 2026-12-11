@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://meridianc5.com/about.html</loc></url>
   <url><loc>https://meridianc5.com/contacts.html</loc></url>
   <url><loc>https://meridianc5.com/</loc></url>
   <url><loc>https://meridianc5.com/insights.html</loc></url>
-  <url><loc>https://meridianc5.com/news.html</loc></url>
-  <url><loc>https://meridianc5.com/opportunities.html</loc></url>
   <url><loc>https://meridianc5.com/privacy.html</loc></url>
   <url><loc>https://meridianc5.com/services.html</loc></url>
-  <url><loc>https://meridianc5.com/insights/placeholder-original-article.html</loc></url>
-  <url><loc>https://meridianc5.com/news/placeholder-engagement.html</loc></url>
-  <url><loc>https://meridianc5.com/news/placeholder-event.html</loc></url>
+  <url><loc>https://meridianc5.com/team.html</loc></url>
 </urlset>

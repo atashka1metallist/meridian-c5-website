@@ -4,10 +4,10 @@ This folder holds what you need:
 
 | Item | What it is |
 |---|---|
-| `meridian-c5-site.zip` | The whole site, with `index.html` at the top level. **Not in the repository yet:** you create it in Step 1, once the placeholders are replaced. |
+| `meridian-c5-site.zip` | The whole site, with `index.html` at the top level. Not stored in the repository: you create it in Step 1. |
 | `../meridian-c5-website/` | The built site, unpacked. It is generated: edit `site-src/` and `content/` instead (see the README). |
 
-The site is plain HTML, CSS and one small script. Articles and news are Markdown files in `content/`; a Python script turns them into pages. There is no database.
+The site is plain HTML, CSS and one small script. Insights and updates are Markdown files in `content/insights/`; a Python script turns them into pages. There is no database. The contact form is delivered by FormSubmit (Step 2b), which works the same on GitHub Pages and on Netlify.
 
 ## How the pieces fit
 
@@ -31,10 +31,9 @@ What the domain looked like on 9 December 2026 (public DNS lookup):
 
 ## Step 1. Build the zip, unzip and look
 
-1. Replace or delete every `placeholder-*.md` file in `content/insights/` and `content/news/` with real, approved items.
-2. Run `pip install -r requirements.txt`, then `python -X utf8 tools/package_site.py meridian-c5-deploy/meridian-c5-site.zip`. It refuses to build while any placeholder is still shown, and checks every link.
-3. Unzip `meridian-c5-site.zip` into a new folder, for example `meridian-c5-site`. `index.html` must be directly inside it, not one level down.
-4. Double-click `index.html` and click through the pages.
+1. Run `pip install -r requirements.txt`, then `python -X utf8 tools/package_site.py meridian-c5-deploy/meridian-c5-site.zip`. It rebuilds the site and checks every link.
+2. Unzip `meridian-c5-site.zip` into a new folder, for example `meridian-c5-site`. `index.html` must be directly inside it, not one level down.
+3. Double-click `index.html` and click through the pages.
 
 ## Step 2. Put the site on Netlify
 
@@ -43,14 +42,16 @@ What the domain looked like on 9 December 2026 (public DNS lookup):
 3. Create a Netlify account when it offers to keep the site. Use a company mailbox, not a personal one, so that the firm owns the site. Without an account the dropped site is temporary.
 4. Open the `…netlify.app` address and check every page.
 
-## Step 2b. Switch on the forms
+## Step 2b. Activate the contact form (once)
 
-The Opportunities and Contact forms use Netlify Forms (free plan: 100 submissions a month). Submissions are kept privately in Netlify and are never published.
+The Contact Us form sends inquiries to info@meridianc5.com through FormSubmit (formsubmit.co), a free form-delivery service. It needs no account and no password, and nothing secret is stored in the repository. Until it is activated, the form tells visitors their message could not be sent and points them to the email address; it never shows a false "Thank you".
 
-1. In Netlify open the site, then **Forms**, and choose **Enable form detection**.
-2. Upload the folder again (Step 7) so Netlify finds the two forms, named `opportunity-request` and `contact`.
-3. Under **Forms → Form notifications**, add an **Email notification** to `info@meridianc5.com` for any form.
-4. Spam protection is on by default (Netlify's spam filter plus a hidden honeypot field in each form).
+1. On the live site (or the GitHub Pages preview), send one inquiry from the Contact Us page.
+2. FormSubmit emails info@meridianc5.com a message with an **Activate Form** button. Click it from that mailbox.
+3. Send a second test inquiry. The page now says "Thank you", and the inquiry arrives at info@meridianc5.com as a table.
+4. Optional, recommended: FormSubmit's confirmation email also gives a random alias. Replace `info@meridianc5.com` in `data-endpoint` in `site-src/pages/contacts.html` with that alias, so the address in the page source is not harvested by spam bots. Rebuild afterwards.
+
+Spam protection: a hidden honeypot field (submissions that fill it are dropped), field validation and length limits. FormSubmit keeps submissions for 30 days. If spam becomes a problem, FormSubmit's `_blacklist` field or a move to a service with an account (for example Formspree) are the next steps.
 
 ## Step 3. Add the domain in Netlify
 
@@ -92,7 +93,8 @@ Open a private browser window and test:
 - `http://meridianc5.com` and `https://www.meridianc5.com` both forward to `https://meridianc5.com`.
 - Every page opens from the menu, on a phone as well.
 - `https://meridianc5.com/about.html` opens the About page. If Netlify shortens the address to `/about`, that is fine: both forms reach the same page.
-- Send a test from the Contact form and the Opportunities form: the page says "Thank you", the submission appears under **Forms** in Netlify, and the notification reaches info@meridianc5.com.
+- Send a test from the Contact Us form: the page says "Thank you" and the inquiry reaches info@meridianc5.com (after Step 2b).
+- `/about.html`, `/opportunities.html` and `/news.html` forward to Our Team, Our Services and Insights & Updates.
 - A wrong address such as `https://meridianc5.com/xyz` shows the "This page does not exist" page.
 - **Email still works:** send a message to info@meridianc5.com from an outside mailbox and reply to it.
 
@@ -100,8 +102,8 @@ Optional: add the site to Google Search Console as a Domain property and submit 
 
 ## Step 7. Updating the site later
 
-1. Add or edit a Markdown file in `content/` (or a page in `site-src/`). In GitHub's web editor this needs no Python: the "Build site" action rebuilds the pages and the preview within a few minutes.
-2. Build the zip again (Step 1, points 2 and 3).
+1. Add or edit a Markdown file in `content/insights/` (or a page in `site-src/`). In GitHub's web editor this needs no Python: the "Build site" action rebuilds the pages and the preview within a few minutes.
+2. Build the zip again (Step 1).
 3. In Netlify open the site, go to **Deploys**, and drag the unzipped folder onto the drop zone at the bottom of the page. Earlier versions stay listed there, and you can publish any of them again.
 
 Later, Netlify can instead be connected to the GitHub repository (**Site configuration → Build & deploy → Link repository**, publish directory `meridian-c5-website`, no build command), so every approved change goes live without a zip.
@@ -121,8 +123,8 @@ Later, Netlify can instead be connected to the GitHub repository (**Site configu
 | Email to info@ stopped arriving | The MX record was removed | In Squarespace DNS settings add the Google Workspace preset again (one MX record: `smtp.google.com`, priority 1). |
 | Squarespace will not accept the CNAME | The data has `https://` or a trailing `/` | Enter only the host name, like `brave-curie-12345.netlify.app`. |
 | The page looks unstyled | The `assets` folder was not uploaded | Upload the whole folder again. |
-| A form says "could not be sent" | Form detection is off, or the folder was uploaded before it was switched on | Do Step 2b, then upload the folder again. |
-| Submissions arrive but no email | No notification set | Step 2b, point 3. Check the spam folder too. |
+| The form says "could not be sent" | FormSubmit is not activated yet | Do Step 2b. Check the spam folder of info@ for the activation email. |
+| Activated, but inquiries do not arrive | Filtered as spam by the mailbox | Mark FormSubmit messages as "not spam" in Google Workspace. |
 | Old version still shows after an update | Browser cache | Reload with Ctrl+F5, or test in a private window. |
 
 ## Going back
@@ -133,11 +135,10 @@ To return the domain to Squarespace: delete the two custom records from Step 4 a
 
 These are decisions for the partners, not technical steps:
 
-- Every placeholder is replaced with a real, approved item (Step 1 enforces this).
-- The commodity list in `content/commodities.txt` lists only commodities where the firm has relevant expertise or credible access.
 - The partner biographies and portraits are cleared for publication.
 - A lawyer has read the privacy and legal notice (`site-src/pages/privacy.html`) and the footer disclaimer.
 - Office locations are not shown anywhere. Add them back only for places with an established presence.
+- The LinkedIn company page (linkedin.com/company/meridianc5) is the firm's own, verified page.
 
 ## Notes
 
